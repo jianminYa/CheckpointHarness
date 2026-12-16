@@ -1,0 +1,98 @@
+{
+  "legacy": {
+    "samples": 324,
+    "mean_chars": 26489.3,
+    "latest": [
+      108,
+      324
+    ],
+    "goal": [
+      324,
+      324
+    ],
+    "files": [
+      108,
+      324
+    ],
+    "failed_test": [
+      48,
+      216
+    ],
+    "stale_answer": [
+      198,
+      216
+    ],
+    "unverified_test": [
+      54,
+      108
+    ],
+    "current_answer": [
+      144,
+      216
+    ]
+  },
+  "priority": {
+    "samples": 324,
+    "mean_chars": 26687.0,
+    "latest": [
+      324,
+      324
+    ],
+    "goal": [
+      324,
+      324
+    ],
+    "files": [
+      324,
+      324
+    ],
+    "failed_test": [
+      216,
+      216
+    ],
+    "stale_answer": [
+      180,
+      216
+    ],
+    "unverified_test": [
+      108,
+      108
+    ],
+    "current_answer": [
+      180,
+      216
+    ]
+  },
+  "state": {
+    "samples": 324,
+    "mean_chars": 21655.8,
+    "latest": [
+      324,
+      324
+    ],
+    "goal": [
+      324,
+      324
+    ],
+    "files": [
+      324,
+      324
+    ],
+    "failed_test": [
+      216,
+      216
+    ],
+    "stale_answer": [
+      0,
+      216
+    ],
+    "unverified_test": [
+      0,
+      108
+    ],
+    "current_answer": [
+      180,
+      216
+    ]
+  }
+}

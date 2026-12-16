@@ -1,0 +1,13 @@
+{"event": "worker.checkpoint_saved", "turn": 1, "harness": "starting", "tree": "ef784ff048f6de748cfa5ad408ee2c1d4f3a0fee", "workspace": "captured", "model": "pending", "outcome": "not_started"}
+{"event": "worker.running", "turn": 1, "resume": false}
+{"event": "worker.finished", "turn": 1, "harness": "completed", "model": "fresh_exec", "workspace": "1dd390bfd9bfa25b2135052fd64da04935287eb9", "tree": "0098c5f5419f25af1112c61636981f148606ec00", "outcome": "succeeded"}
+{"event": "context.prepared", "turn": 2, "policy": "state", "chars": 285}
+{"event": "worker.checkpoint_saved", "turn": 2, "harness": "starting", "tree": "0098c5f5419f25af1112c61636981f148606ec00", "workspace": "captured", "model": "pending", "outcome": "not_started"}
+{"event": "worker.running", "turn": 2, "resume": true}
+{"event": "worker.resume_failed", "turn": 2, "model": "resume_failed", "harness": "restoring", "workspace": "unverified", "outcome": "unknown", "decision": "restore_checkpoint"}
+{"event": "worker.checkpoint_restored", "turn": 2, "model": "invalidated", "harness": "resume_failure", "workspace": "verified", "tree": "0098c5f5419f25af1112c61636981f148606ec00", "decision": "fresh_context", "outcome": "succeeded"}
+{"event": "worker.running", "turn": 2, "resume": false}
+{"event": "worker.finished", "turn": 2, "harness": "completed", "model": "fresh_exec_with_context", "workspace": "c850f27d38a7ef301503cea77a19c1297b33076d", "tree": "d0f647e3ede800019a395896971a78538aec1988", "outcome": "succeeded"}
+{"event": "review.passed", "tree": "d0f647e3ede800019a395896971a78538aec1988"}
+{"event": "review.reused", "test_executions": 1}
+{"event": "delivery.pending", "source_unchanged": true}
