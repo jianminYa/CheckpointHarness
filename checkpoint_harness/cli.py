@@ -200,7 +200,16 @@ def main():
     run.add_argument(
         "--verify", help="run this unchanged Python script in a separate checkout before export"
     )
-    opts = vars(parser.parse_args())
+    from .tasks import add_commands, dispatch
+
+    add_commands(actions)
+    args = parser.parse_args()
+    if args.action not in {"run", "demo"}:
+        try:
+            return dispatch(args)
+        except (OSError, ValueError, RuntimeError, TimeoutError) as exc:
+            parser.exit(1, f"checkpoint-harness: {exc}\n")
+    opts = vars(args)
     if opts.pop("action") == "run":
         opts["repo"] = opts["repo"].resolve(strict=True)
         if opts["output"].resolve().is_relative_to(opts["repo"]):

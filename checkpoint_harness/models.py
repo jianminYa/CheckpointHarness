@@ -173,6 +173,7 @@ class ArchiveConfirmRequest(BaseModel):
 
 
 class WorkerEvent(BaseModel):
+    timestamp_ns: int = 0
     seq: int
     timestamp: int
     event_type: str

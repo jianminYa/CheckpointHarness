@@ -34,7 +34,7 @@ class WorkerRunner:
             run_id for run_id, process in self._processes.items() if process.returncode is None
         }
 
-    async def recover(self) -> None:
+    async def recover(self, *, requeue: bool = True) -> None:
         for task in self.storage.task_records():
             run = self.storage.current_run(task.task_id)
             if run and task.status == "interrupted" and not task.continuation_block_reason:
@@ -85,7 +85,12 @@ class WorkerRunner:
                     },
                     run.run_id,
                 )
-            if run and run.status in {"queued", "waiting_for_slot"} and run.run_id not in self._jobs:
+            if (
+                requeue
+                and run
+                and run.status in {"queued", "waiting_for_slot"}
+                and run.run_id not in self._jobs
+            ):
                 await self._queue(task, run)
 
     async def start_task(self, task_id: str) -> WorkerTaskRecord:

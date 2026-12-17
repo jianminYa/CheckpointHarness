@@ -31,7 +31,7 @@ from checkpoint_harness.security import (
 from checkpoint_harness.storage import WorkerStorage
 
 
-def create_worker_app(settings: WorkerSettings | None = None) -> FastAPI:
+def create_worker_app(settings: WorkerSettings | None = None, *, requeue: bool = True) -> FastAPI:
     selected = settings or get_worker_settings()
     storage = WorkerStorage(selected)
     scheduler = WeightedScheduler(
@@ -46,8 +46,8 @@ def create_worker_app(settings: WorkerSettings | None = None) -> FastAPI:
     async def lifespan(_app: FastAPI):
         selected.validate_runtime()
         storage.initialize()
-        await runner.recover()
-        await review_runner.recover()
+        await runner.recover(requeue=requeue)
+        await review_runner.recover(requeue=requeue)
         await asyncio.sleep(0)
         await scheduler.start()
         yield

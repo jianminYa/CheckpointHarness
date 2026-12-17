@@ -13,10 +13,10 @@ from .models import TERMINAL_STATUSES
 
 
 class Session:
-    def __init__(self, client: TestClient, source: dict, bundle: Path):
+    def __init__(self, client: TestClient, source: dict, bundle: Path, *, task_id: str | None = None):
         self.client = client
         self.store = client.app.state.worker_storage
-        self.tid = str(uuid4())
+        self.tid = task_id or str(uuid4())
         self.source = source
         self.bundle = bundle.read_bytes()
         self.task_path = f"/tasks/{self.tid}"
@@ -108,7 +108,7 @@ class Session:
             sleep(0.03)
         raise TimeoutError("Worker did not return a complete result")
 
-    def review(self, patch: bytes, commands: list[list[str]]):
+    def review(self, patch: bytes, commands: list[list[str]], *, before_test=None):
         if not patch or not commands:
             raise ValueError("Patch and verification commands are required")
         review_id = str(uuid4())
@@ -132,5 +132,7 @@ class Session:
             commands=[{"arguments": argv} for argv in commands],
             validation_only=False,
         )
+        if before_test is not None:
+            before_test(review_id, request)
         review = self.post(base + "/test", request)
         return review, request

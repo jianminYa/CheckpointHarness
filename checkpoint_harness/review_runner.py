@@ -48,7 +48,7 @@ class ReviewRunner:
         for process in list(self._processes.values()):
             await self._terminate(process)
 
-    async def recover(self) -> None:
+    async def recover(self, *, requeue: bool = True) -> None:
         for review in self.storage.review_records():
             if (
                 review.get("status") == "interrupted"
@@ -57,8 +57,10 @@ class ReviewRunner:
             ):
                 await self._reconcile(review)
                 continue
-            if review.get("status") != "waiting_for_slot" or not isinstance(
-                review.get("scheduler_request"), dict
+            if (
+                not requeue
+                or review.get("status") != "waiting_for_slot"
+                or not isinstance(review.get("scheduler_request"), dict)
             ):
                 continue
             review_id = str(review.get("review_id", ""))

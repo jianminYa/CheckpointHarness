@@ -172,6 +172,7 @@ class WorkerStorage:
             event = {
                 "seq": int(value.get("last_event_seq", 0)) + 1,
                 "timestamp": int(time.time()),
+                "timestamp_ns": time.time_ns(),
                 "event_type": event_type,
                 "payload": redact_value(payload),
             }
@@ -323,6 +324,7 @@ class WorkerStorage:
             event = WorkerEvent(
                 seq=record.last_event_seq + 1,
                 timestamp=int(time.time()),
+                timestamp_ns=time.time_ns(),
                 event_type=event_type,
                 payload=redact_value(payload),
                 run_id=run.run_id,
